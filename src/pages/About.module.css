@@ -1,0 +1,97 @@
+.storySec { background: transparent; }
+.storyGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.storyImgWrap { position: relative; }
+.storyImg { width: 100%; height: 520px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+.storyBadge {
+  position: absolute; bottom: 1.5rem; right: 1.5rem;
+  background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+  border-radius: 14px; padding: 1.1rem 1.6rem; text-align: center;
+  box-shadow: 0 10px 32px rgba(200,82,110,0.4);
+}
+.badgeNum { display: block; font-family: 'Playfair Display',serif; font-size: 2rem; font-weight: 700; color: #fff; }
+.badgeLbl { font-size: 0.62rem; color: rgba(255,255,255,0.88); letter-spacing: 0.14em; text-transform: uppercase; }
+
+.storyText { color: var(--text-soft); font-weight: 300; font-size: 1rem; line-height: 1.9; }
+.storyText p { margin-bottom: 1rem; }
+
+.miniStats { display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+.miniStat { text-align: center; }
+.miniNum { display: block; font-family: 'Playfair Display',serif; font-size: 2rem; font-weight: 700; color: var(--rose); }
+.miniLbl { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+
+/* Values */
+.valuesGrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+.valueCard {
+  background: #FFFFFF; border: 1px solid rgba(200,82,110,0.1);
+  border-radius: var(--radius); padding: 2rem; text-align: center;
+  box-shadow: 0 2px 14px rgba(200,82,110,0.06); transition: var(--transition);
+}
+.valueCard:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: rgba(200,82,110,0.2); }
+.valueIcon { color: var(--rose); margin-bottom: 1rem; display: flex; justify-content: center; }
+.valueCard h4 { color: var(--text); margin-bottom: 0.5rem; font-family: 'Playfair Display',serif; font-size: 1.08rem; }
+.valueCard p { color: var(--text-soft); font-size: 0.86rem; font-weight: 300; line-height: 1.7; }
+
+/* Timeline */
+.timeline { position: relative; max-width: 800px; margin: 0 auto; }
+.timelineLine {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 1.5px;
+  background: linear-gradient(180deg, var(--rose-light), var(--gold-light), var(--rose-light));
+  transform: translateX(-50%);
+}
+.timelineItem {
+  display: flex; align-items: flex-start; justify-content: flex-end;
+  padding-right: calc(50% + 2rem); margin-bottom: 2.5rem; position: relative;
+}
+.timelineItem.right { justify-content: flex-start; padding-right: 0; padding-left: calc(50% + 2rem); flex-direction: row-reverse; }
+.timelineDot {
+  position: absolute; left: 50%; top: 1.5rem;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--rose); border: 3px solid #fff;
+  transform: translateX(-50%); z-index: 1;
+  box-shadow: 0 0 10px rgba(200,82,110,0.3);
+}
+.timelineCard {
+  background: #FFFFFF; border: 1px solid rgba(200,82,110,0.1);
+  border-radius: var(--radius); padding: 1.4rem; max-width: 320px;
+  box-shadow: 0 2px 14px rgba(200,82,110,0.06); transition: var(--transition);
+}
+.timelineCard:hover { border-color: rgba(200,82,110,0.25); box-shadow: var(--shadow-sm); }
+.timelineYear { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; color: var(--rose); text-transform: uppercase; margin-bottom: 0.4rem; }
+.timelineCard h4 { color: var(--text); font-size: 1.02rem; margin-bottom: 0.4rem; }
+.timelineCard p { color: var(--text-soft); font-size: 0.84rem; font-weight: 300; line-height: 1.7; }
+
+/* Team */
+.teamGrid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.6rem; }
+.teamCard {
+  display: flex; gap: 1.4rem; align-items: flex-start;
+  background: #FFFFFF; border: 1px solid rgba(200,82,110,0.1);
+  border-radius: var(--radius); padding: 2rem;
+  box-shadow: 0 2px 14px rgba(200,82,110,0.06); transition: var(--transition);
+}
+.teamCard:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: rgba(200,82,110,0.2); }
+.teamAvatar {
+  width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--rose), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; font-weight: 700; color: #fff;
+  font-family: 'Montserrat', sans-serif;
+}
+.teamInfo h4 { color: var(--text); font-size: 1.08rem; margin-bottom: 0.3rem; }
+.teamRole { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose); display: block; margin-bottom: 0.7rem; }
+.teamInfo p { color: var(--text-soft); font-size: 0.84rem; font-weight: 300; line-height: 1.7; }
+
+/* CTA */
+.ctaBanner {
+  padding: 90px 0; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--rose), var(--rose-dark), #7A2040);
+}
+
+@media (max-width: 1024px) {
+  .storyGrid { grid-template-columns: 1fr; }
+  .valuesGrid { grid-template-columns: repeat(2,1fr); }
+  .teamGrid { grid-template-columns: 1fr; }
+  .timelineItem, .timelineItem.right { padding: 0 0 0 2.5rem; justify-content: flex-start; flex-direction: row; }
+  .timelineLine { left: 8px; } .timelineDot { left: 8px; }
+  .timelineCard { max-width: 100%; }
+}
+@media (max-width: 600px) { .valuesGrid { grid-template-columns: 1fr; } }

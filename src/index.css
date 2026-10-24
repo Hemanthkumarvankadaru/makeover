@@ -1,0 +1,173 @@
+/* =============================================
+   MAKEOVER SALON – Light Premium Design System
+   White Background | Infinite Aurora Animation
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  /* ── Palette ── */
+  --rose:        #C8526E;
+  --rose-dark:   #9B3A52;
+  --rose-light:  #F7DADE;
+  --rose-ultra:  #FDF0F2;
+  --gold:        #B8913A;
+  --gold-light:  #F0D080;
+  --gold-ultra:  #FBF5E6;
+
+  /* ── Backgrounds ── */
+  --bg:          #FFFFFF;
+  --bg-soft:     #FDF8F9;
+  --bg-section:  #FEF9FA;
+  --bg-card:     #FFFFFF;
+  --bg-card2:    #FFF5F7;
+
+  /* ── Text ── */
+  --text:        #1C0F18;
+  --text-mid:    #4A2E3A;
+  --text-soft:   #7A5060;
+  --text-muted:  #B09098;
+
+  /* ── Borders & Shadows ── */
+  --border:      1px solid rgba(200,82,110,0.12);
+  --border-gold: 1px solid rgba(184,145,58,0.2);
+  --shadow-sm:   0 2px 12px rgba(200,82,110,0.08);
+  --shadow:      0 8px 40px rgba(200,82,110,0.13);
+  --shadow-lg:   0 20px 60px rgba(200,82,110,0.18);
+  --shadow-gold: 0 8px 30px rgba(184,145,58,0.2);
+
+  /* ── Misc ── */
+  --transition:  all 0.4s cubic-bezier(0.4,0,0.2,1);
+  --radius:      20px;
+  --radius-sm:   12px;
+  --radius-xs:   8px;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; display: block; }
+a   { color: inherit; text-decoration: none; }
+ul  { list-style: none; }
+
+/* ── Typography ── */
+h1,h2,h3,h4,h5 { font-family: 'Playfair Display', serif; line-height: 1.2; color: var(--text); }
+h1 { font-size: clamp(2.6rem, 5vw, 5rem); }
+h2 { font-size: clamp(2rem, 3.5vw, 3.2rem); }
+h3 { font-size: clamp(1.2rem, 2vw, 1.75rem); }
+em { font-style: italic; }
+
+/* ── Layout ── */
+.container { max-width: 1240px; margin: 0 auto; padding: 0 1.5rem; }
+.section-pad    { padding: 110px 0; }
+.section-pad-sm { padding: 60px 0; }
+.text-center { text-align: center; }
+.text-rose   { color: var(--rose); }
+.text-gold   { color: var(--gold); }
+
+/* ── Pill Tag ── */
+.pill-tag {
+  display: inline-block;
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--rose);
+  background: var(--rose-ultra);
+  border: 1px solid rgba(200,82,110,0.2);
+  padding: 6px 20px; border-radius: 50px; margin-bottom: 1.2rem;
+}
+
+/* ── Divider ── */
+.divider {
+  width: 55px; height: 2px;
+  background: linear-gradient(90deg, var(--rose), var(--gold));
+  margin: 1.2rem auto; border-radius: 2px;
+}
+
+/* ── Section Header ── */
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-header h2 { margin-bottom: 0.8rem; color: var(--text); }
+.section-header p  { max-width: 580px; margin: 0 auto; color: var(--text-soft); font-size: 1.05rem; font-weight: 300; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px; border-radius: 50px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.13em; text-transform: uppercase;
+  cursor: pointer; border: none; transition: var(--transition); text-decoration: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+  color: #fff; box-shadow: 0 6px 28px rgba(200,82,110,0.35);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 38px rgba(200,82,110,0.45); }
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), #8a6420);
+  color: #fff; box-shadow: var(--shadow-gold);
+}
+.btn-gold:hover { transform: translateY(-3px); box-shadow: 0 14px 38px rgba(184,145,58,0.45); }
+
+.btn-outline {
+  background: transparent; color: var(--rose);
+  border: 1.5px solid rgba(200,82,110,0.4);
+}
+.btn-outline:hover { background: var(--rose-ultra); border-color: var(--rose); }
+
+.btn-outline-dark {
+  background: transparent; color: var(--text);
+  border: 1.5px solid rgba(28,15,24,0.25);
+}
+.btn-outline-dark:hover { border-color: var(--rose); color: var(--rose); }
+
+/* ── Card base ── */
+.card-base {
+  background: var(--bg-card); border: var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.card-base:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+
+/* ── Page Hero ── */
+.page-hero {
+  padding: 160px 0 80px; text-align: center;
+  background: linear-gradient(180deg, #FDF0F2 0%, #FFFFFF 100%);
+  position: relative; overflow: hidden;
+}
+.page-hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, rgba(200,82,110,0.1) 0%, transparent 65%);
+}
+.page-hero .breadcrumb {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.32em;
+  text-transform: uppercase; color: var(--rose); margin-bottom: 1rem;
+}
+.page-hero h1 { color: var(--text); position: relative; z-index: 1; }
+.page-hero > .container > p { color: var(--text-soft); max-width: 580px; margin: 1.2rem auto 0; font-size: 1.05rem; }
+
+/* ── WhatsApp Float ── */
+.whatsapp-float {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+  background: #25D366; color: white;
+  width: 58px; height: 58px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; box-shadow: 0 8px 28px rgba(37,211,102,0.45);
+  transition: var(--transition); text-decoration: none;
+}
+.whatsapp-float:hover { transform: scale(1.12) translateY(-3px); box-shadow: 0 14px 38px rgba(37,211,102,0.6); }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #fff; }
+::-webkit-scrollbar-thumb { background: var(--rose-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--rose); }
+
+@media (max-width: 768px) { .section-pad { padding: 80px 0; } }

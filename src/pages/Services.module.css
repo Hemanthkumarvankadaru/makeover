@@ -1,0 +1,67 @@
+.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 3.5rem; }
+.tab {
+  background: #fff; border: 1px solid rgba(200,82,110,0.12);
+  color: var(--text-soft); border-radius: 50px;
+  padding: 9px 22px; font-family: 'Montserrat',sans-serif;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+  cursor: pointer; transition: all 0.35s ease;
+}
+.tab:hover { border-color: var(--rose); color: var(--rose); }
+.tabActive { background: linear-gradient(135deg, var(--rose), var(--rose-dark)); border-color: transparent; color: #fff; box-shadow: 0 4px 20px rgba(200,82,110,0.35); }
+
+.grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; align-items: stretch; }
+
+/* Wraps the whole card so clicking anywhere navigates to booking */
+.cardLink { display: block; height: 100%; text-decoration: none; color: inherit; border-radius: var(--radius, 20px); }
+.cardLink:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
+
+.serviceCard { padding: 2rem; display: flex; flex-direction: column; height: 100%; }
+
+/*
+  SpotlightCard.module.css forces `.card > *:not(.spotlight) { position: relative }`
+  with higher specificity than a plain `.badge` class, which silently turned this
+  badge into an inline block that pushed every badge-card's content down and
+  misaligned it against badge-less cards. `!important` restores the corner badge.
+*/
+.badge {
+  position: absolute !important;
+  top: 1rem; right: 1rem;
+  background: linear-gradient(135deg, var(--gold), #8a6420);
+  color: #fff; font-size: 0.62rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 3px 12px; border-radius: 50px;
+  z-index: 3 !important;
+  box-shadow: 0 4px 14px rgba(184,145,58,0.35);
+}
+.cardTop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.3rem; }
+.iconBox {
+  width: 58px; height: 58px; border-radius: 14px;
+  background: var(--rose-ultra); border: 1px solid rgba(200,82,110,0.12);
+  display: flex; align-items: center; justify-content: center; color: var(--rose);
+}
+.meta { text-align: right; }
+.duration { display: block; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 3px; }
+.price { display: block; font-size: 0.9rem; font-weight: 700; color: var(--rose); }
+
+.serviceCard h3 { color: var(--text); font-size: 1.12rem; margin-bottom: 0.6rem; }
+.desc { color: var(--text-soft); font-size: 0.86rem; font-weight: 300; line-height: 1.75; margin-bottom: 1.1rem; }
+.features { list-style: none; margin-bottom: 1.5rem; flex: 1; }
+.features li { display: flex; align-items: center; gap: 8px; color: var(--text-soft); font-size: 0.82rem; margin-bottom: 0.45rem; }
+.check { color: var(--rose); font-weight: 700; font-size: 0.85rem; }
+
+.bookBtn {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--rose); font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  transition: all 0.3s ease;
+  border-top: 1px solid rgba(200,82,110,0.1); padding-top: 1rem; margin-top: auto;
+}
+.cardLink:hover .bookBtn, .cardLink:focus-visible .bookBtn { color: var(--gold); gap: 10px; }
+
+.ctaBanner {
+  padding: 80px 0; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--rose), var(--rose-dark), #7A2040);
+}
+
+@media (max-width: 1024px) { .grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
